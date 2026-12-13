@@ -75,7 +75,7 @@ create table 课程表
     课程名称     nvarchar(40)  not null,
     学分         decimal(3,1)  not null check (学分 between 0.5 and 10),
     学时         int           not null,
-    课程类型     nvarchar(10)  not null
+    课程类型     nvarchar(10)  not null,
     授课教师编号 char(6)       not null references 教师表(教师编号),
     开课学院     nvarchar(30)  not null
 );

@@ -14,7 +14,7 @@ on primary
     filename = 'D:\6_Code\database_temp\schoolstudentdb_data.mdf',
     size = 5mb,
     filegrowth = 5mb
-);
+)
 log on
 (
     name = schoolstudentdb_log,
@@ -35,8 +35,8 @@ create table 教师表
 (
     教师编号   char(6)       primary key,
     姓名       nvarchar(20)  not null,
-    性别       nchar(1)      not null check (性别 in (n'男', n'女')),
-    职称       nvarchar(20)  not null check (职称 in (n'教授', n'副教授', n'讲师', n'助教')),
+    性别       nchar(1)      not null check (性别 in (N'男', N'女')),
+    职称       nvarchar(20)  not null check (职称 in (N'教授', N'副教授', N'讲师', N'助教')),
     所属学院   nvarchar(30)  not null,
     入职日期   date          not null,
     联系电话   varchar(20)
@@ -60,7 +60,7 @@ create table 学生表
 (
     学号       char(8)       primary key,
     姓名       nvarchar(20)  not null,
-    性别       nchar(1)      not null check (性别 in (n'男', n'女')),
+    性别       nchar(1)      not null check (性别 in (N'男', N'女')),
     出生日期   date          not null,
     班级编号   char(6)       not null references 班级表(班级编号),
     入学日期   date          not null,

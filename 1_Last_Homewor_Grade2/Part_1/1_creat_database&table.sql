@@ -7,7 +7,21 @@
 -- drop database schoolstudentdb;
 
 -- 第 1 步：创建数据库
-create database schoolstudentdb;
+create database schoolstudentdb
+on primary
+(
+    name = schoolstudentdb_data,
+    filename = 'D:\6_Code\database_temp\schoolstudentdb_data.mdf',
+    size = 5mb,
+    filegrowth = 5mb
+);
+log on
+(
+    name = schoolstudentdb_log,
+    filename = 'D:\6_Code\database_temp\schoolstudentdb_log.ldf',
+    size = 1mb,
+    filegrowth = 1mb
+);
 go
 
 -- 第 2 步：切换到刚建好的数据库
